@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>片山直樹 | Naoki Katayama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── COLOR SYSTEM (WCAG AA対応 / 色覚多様性配慮) ── */
+  /* メインカラーは青系+明度差で識別。赤/緑の対比には依存しない */
+  :root {
+    --navy:        #1a2b4a;   /* 背景に対して高コントラスト */
+    --navy-mid:    #2d4373;
+    --navy-light:  #4a6098;
+    --teal:        #1a7a7a;   /* アクセント：青緑（P型・D型色覚で区別しやすい） */
+    --teal-light:  #239393;
+    --amber:       #7a5a00;   /* 警告・バッジ：黄土（輝度差で識別） */
+    --amber-bg:    #fff3cc;
+    --sky:         #005f8a;   /* リンク色 */
+    --cream:       #f4f1eb;
+    --warm-white:  #faf8f5;
+    --text-dark:   #1a1a2e;   /* 最暗：コントラスト比 > 7:1 */
+    --text-mid:    #3a3a5c;   /* 通常テキスト：コントラスト比 > 4.5:1 */
+    --text-light:  #5a5a7a;   /* 補足テキスト */
+    --border:      #c8c2b8;
+    --border-light:#e0dbd2;
+    --sidebar-bg:  #131e35;
+    --sidebar-w:   240px;
+    --focus:       #005f8a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Serif JP', serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    line-height: 1.85;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* フォーカス表示（アクセシビリティ） */
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  a { color: var(--sky); }
+  a:hover { text-decoration: underline; }
+
+  /* ── SIDEBAR ──────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 200;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sidebar-top {
+    padding: 2.2rem 1.6rem 1.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .sidebar-name-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.78rem; font-weight: 400; font-style: italic;
+    color: #a8c4e0; /* 白背景でなく濃紺背景に十分なコントラスト */
+    letter-spacing: 0.1em; margin-bottom: 0.35rem;
+  }
+  .sidebar-name-jp {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1.15rem; font-weight: 400;
+    color: #ffffff; letter-spacing: 0.06em; line-height: 1.3;
+  }
+  .sidebar-role {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem; font-weight: 300;
+    color: #9aafc4; /* コントラスト比 ≈ 4.6:1 on #131e35 */
+    letter-spacing: 0.06em;
+    margin-top: 0.6rem; line-height: 1.75;
+  }
+  .sidebar-divider {
+    width: 36px; height: 2px;
+    background: var(--teal-light);
+    margin: 1rem 0 0; border-radius: 1px;
+  }
+
+  .sidebar-nav { flex: 1; padding: 1.2rem 0; overflow-y: auto; }
+
+  .nav-group-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.6rem; font-weight: 400; letter-spacing: 0.2em;
+    color: #6a85a0;
+    text-transform: uppercase;
+    padding: 0 1.6rem;
+    margin: 1.4rem 0 0.4rem;
+  }
+  .nav-group-label:first-child { margin-top: 0.2rem; }
+
+  .nav-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.6rem 1.6rem;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem; font-weight: 300;
+    color: #b8ccde;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    user-select: none;
+    text-decoration: none;
+  }
+  .nav-item:hover {
+    background: rgba(255,255,255,0.06);
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .nav-item.active {
+    background: rgba(26,122,122,0.18);
+    color: #6dd4d4; /* teal on dark bg, コントラスト比 ≈ 5:1 */
+    border-left-color: var(--teal-light);
+    font-weight: 400;
+  }
+  .nav-icon { font-size: 0.9rem; min-width: 20px; text-align: center; }
+
+  .sidebar-bottom {
+    padding: 1.2rem 1.6rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .sidebar-ext-link {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.68rem; font-weight: 300;
+    color: #7a9ab4; text-decoration: none;
+    margin-bottom: 0.55rem;
+    transition: color 0.15s;
+  }
+  .sidebar-ext-link:hover { color: #6dd4d4; text-decoration: none; }
+  .sidebar-ext-link::before { content: '↗'; font-size: 0.6rem; }
+
+  /* ── MAIN ─────────────────────────────────── */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1; min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+
+  .page-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(250,248,245,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--teal);
+    padding: 1.2rem 2.8rem;
+    display: flex; align-items: baseline; gap: 0.9rem;
+  }
+  .page-header-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em;
+    color: var(--teal); text-transform: uppercase;
+  }
+  .page-header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--navy);
+  }
+
+  .page-content {
+    padding: 2.5rem 2.8rem;
+    max-width: 900px;
+    animation: pageFade 0.28s ease;
+  }
+  @keyframes pageFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION TITLES ───────────────────────── */
+  .sec-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em;
+    color: var(--teal); text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .sec-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 400; color: var(--navy);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  /* ── PAGE: TOP ────────────────────────────── */
+  .top-hero {
+    background: var(--navy);
+    border-radius: 6px;
+    padding: 2.5rem 2.8rem;
+    margin-bottom: 2.5rem;
+    position: relative; overflow: hidden;
+  }
+  .top-hero::after {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: linear-gradient(135deg, transparent 40%, rgba(26,122,122,0.15));
+    pointer-events: none;
+  }
+  .top-hero-name {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2.2rem; font-weight: 400; color: #fff;
+    letter-spacing: 0.06em; margin-bottom: 0.2rem;
+  }
+  .top-hero-name-en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-style: italic; font-weight: 400;
+    color: #a8c4e0; letter-spacing: 0.12em; margin-bottom: 1.2rem;
+  }
+  .top-hero-divider {
+    width: 48px; height: 2px;
+    background: var(--teal-light); margin-bottom: 1.2rem; border-radius: 1px;
+  }
+  .top-hero-affil {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem; font-weight: 300;
+    color: #c8daec; line-height: 1.95;
+  }
+  .top-hero-affil strong { color: #fff; font-weight: 500; }
+  .top-hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+  }
+  .top-hero-tag {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.7rem; font-weight: 300;
+    color: #6dd4d4;
+    border: 1px solid rgba(109,212,212,0.45);
+    padding: 0.22rem 0.75rem; border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+
+  .top-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 1.6rem;
+    margin-bottom: 2rem;
+  }
+
+  /* NEWS on top */
+  .news-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--teal);
+    padding: 1.4rem 1.6rem;
+  }
+  .news-card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .news-card-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--navy); letter-spacing: 0.05em;
+  }
+  .news-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-light);
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 0.8rem; align-items: start;
+  }
+  .news-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .news-date {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.72rem; font-weight: 300;
+    color: var(--text-light); padding-top: 0.05rem; line-height: 1.6;
+  }
+  .news-text {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem; color: var(--text-mid); line-height: 1.7;
+  }
+  .news-tag {
+    display: inline-block;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.6rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.08rem 0.5rem; border-radius: 2px; margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+  .tag-paper { background: #dbeeff; color: #005f8a; border: 1px solid #b0d4f1; }
+  .tag-report { background: #e0f5f5; color: #006060; border: 1px solid #99d9d9; }
+  .tag-award  { background: var(--amber-bg); color: var(--amber); border: 1px solid #f0d060; }
+
+  /* QUICK LINKS on top */
+  .quick-links-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--navy-mid);
+    padding: 1.4rem 1.6rem;
+  }
+  .quick-links-title {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.78rem; font-weight: 500;
+    color: var(--navy); margin-bottom: 1rem; letter-spacing: 0.05em;
+  }
+  .quick-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.8rem; font-weight: 300;
+    color: var(--sky); text-decoration: none;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border-light);
+    transition: color 0.15s;
+  }
+  .quick-link:last-child { border-bottom: none; }
+  .quick-link:hover { color: var(--teal); text-decoration: none; }
+  .quick-link-arrow { margin-left: auto; color: var(--text-light); font-size: 0.7rem; }
+
+  .stat-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.6rem;
+  }
+  .stat-box {
+    background: var(--cream);
+    border: 1px solid var(--border-light);
+    padding: 1rem 1.2rem; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem; font-weight: 400; color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem; font-weight: 300; color: var(--text-light);
+    margin-top: 0.3rem; letter-spacing: 0.06em;
+  }
+
+  /* ── PAGE: PROFILE ────────────────────────── */
+  .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-bottom: 1.6rem; }
+  .info-card {
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-top: 2px solid var(--navy-mid);
+    padding: 1.3rem 1.5rem;
+  }
+  .info-card-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.62rem; font-weight: 500; letter-spacing: 0.15em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.65rem;
+  }
+  .info-card p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem; font-weight: 300;
+    color: var(--text-mid); line-height: 1.95;
+  }
+  .keyword-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.4rem; }
+  .keyword-chip {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.72rem; font-weight: 300;
+    background: var(--cream); color: var(--navy-mid);
+    border: 1px solid var(--border);
+    padding: 0.22rem 0.75rem; border-radius: 3px;
+  }
+
+  /* ── PAGE: RESEARCH ───────────────────────── */
+  .project-list { display: flex; flex-direction: column; gap: 1.1rem; }
+  .project-card {
+    background: #fff; border: 1px solid var(--border-light);
+    border-left: 4px solid var(--navy-mid);
+    padding: 1.3rem 1.6rem;
+    transition: border-left-color 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover { border-left-color: var(--teal); box-shadow: 0 3px 14px rgba(26,43,74,0.07); }
+  .project-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.9rem; font-weight: 400; color: var(--navy);
+    line-height: 1.65; margin-bottom: 0.6rem;
+  }
+  .project-meta {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.74rem; font-weight: 300; color: var(--text-light);
+    display: flex; gap: 1.2rem; flex-wrap: wrap;
+  }
+  .project-meta span { display: flex; align-items: center; gap: 0.3rem; }
+  .role-badge {
+    display: inline-block;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.62rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.1rem 0.55rem; border-radius: 2px; margin-left: 0.5rem; vertical-align: middle;
+  }
+  .role-pi   { background: #dbeeff; color: #005f8a; border: 1px solid #b0d4f1; }
+  .role-co   { background: var(--cream); color: var(--navy-mid); border: 1px solid var(--border); }
+
+  /* ── PAGE: PUBLICATIONS ───────────────────── */
+  .pub-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem; margin-bottom: 1.6rem;
+    padding-bottom: 1rem; border-bottom: 1px solid var(--border-light);
+  }
+  .pub-count {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.78rem; font-weight: 300; color: var(--text-mid);
+  }
+  .pub-count strong { color: var(--navy); font-weight: 500; font-size: 1.1rem; }
+  .filter-btns { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.72rem; font-weight: 300; letter-spacing: 0.04em;
+    padding: 0.3rem 0.9rem;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--text-mid);
+    cursor: pointer; border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { background: var(--cream); color: var(--navy); border-color: var(--navy-light); }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  .pub-year-section { margin-bottom: 0.5rem; }
+  .pub-year-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 400; color: var(--navy);
+    padding: 0.9rem 0 0.5rem;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .pub-year-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border-light);
+  }
+  .pub-year-count {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.65rem; font-weight: 300; color: var(--text-light);
+  }
+
+  .pub-item {
+    display: grid; grid-template-columns: 28px 1fr;
+    gap: 1rem; align-items: start;
+    padding: 0.95rem 1rem 0.95rem 0.8rem;
+    margin-bottom: 0.5rem;
+    background: #fff;
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--border);
+    border-radius: 3px;
+    transition: border-left-color 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .pub-item[data-type="intl"] { border-left-color: var(--navy-light); }
+  .pub-item[data-type="ja"]   { border-left-color: var(--amber); }
+  .pub-item:hover {
+    background: var(--cream);
+    border-left-color: var(--teal);
+    box-shadow: 0 2px 10px rgba(26,43,74,0.08);
+  }
+  .pub-num {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.68rem; font-weight: 300; color: var(--text-light);
+    padding-top: 0.25rem; text-align: right;
+  }
+  .pub-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 0.88rem; font-weight: 400; color: var(--navy);
+    line-height: 1.65; margin-bottom: 0.3rem;
+  }
+  .pub-authors {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.74rem; font-weight: 300; color: var(--text-mid); margin-bottom: 0.2rem;
+  }
+  .pub-authors .me { font-weight: 500; color: var(--navy-mid); }
+  .pub-journal {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.74rem; font-weight: 300; color: var(--text-light); font-style: italic;
+  }
+  .pub-badge {
+    display: inline-block; font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.6rem; font-weight: 500; letter-spacing: 0.06em;
+    padding: 0.08rem 0.5rem; border-radius: 2px;
+    margin-left: 0.5rem; vertical-align: middle;
+  }
+  .badge-intl { background: #dbeeff; color: #005f8a; border: 1px solid #b0d4f1; }
+  .badge-ja   { background: var(--amber-bg); color: var(--amber); border: 1px solid #f0d060; }
+  .badge-inv  { background: #e0f5f5; color: #006060; border: 1px solid #99d9d9; }
+
+  .pub-doi {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.68rem; font-weight: 300;
+    color: var(--sky); text-decoration: none;
+    margin-top: 0.3rem;
+    transition: color 0.15s;
+  }
+  .pub-doi:hover { color: var(--teal); text-decoration: underline; }
+  .pub-doi::before { content: 'DOI ↗'; font-size: 0.6rem; opacity: 0.7; }
+    margin-top: 2rem; padding: 1.2rem 1.5rem;
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .pub-external-box p {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.78rem; font-weight: 300; color: var(--text-mid);
+  }
+  .ext-link-btns { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .ext-link-btn {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.72rem; font-weight: 300; letter-spacing: 0.04em;
+    text-decoration: none; padding: 0.4rem 1rem;
+    border: 1px solid var(--border); color: var(--sky);
+    border-radius: 3px; transition: all 0.15s;
+    background: #fff;
+  }
+  .ext-link-btn:hover { background: var(--navy); color: #fff; border-color: var(--navy); text-decoration: none; }
+
+  /* ── PAGE: CONTACT ────────────────────────── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .contact-block {
+    border-left: 3px solid var(--teal);
+    padding-left: 1.2rem; margin-bottom: 1.8rem;
+  }
+  .contact-label {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.4rem;
+  }
+  .contact-value {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.83rem; font-weight: 300;
+    color: var(--text-mid); line-height: 2;
+  }
+  .contact-ext-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    text-decoration: none; padding: 0.85rem 1.1rem;
+    border: 1px solid var(--border-light); color: var(--sky);
+    background: #fff;
+    margin-bottom: 0.7rem; transition: all 0.18s;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.8rem; font-weight: 300; border-radius: 3px;
+  }
+  .contact-ext-link:hover { border-color: var(--teal); color: var(--teal); background: #e0f5f5; text-decoration: none; }
+  .ext-arrow { margin-left: auto; color: var(--text-light); font-size: 0.7rem; }
+
+  /* ── FOOTER ───────────────────────────────── */
+  .main-footer {
+    margin-top: auto; padding: 1.4rem 2.8rem;
+    border-top: 1px solid var(--border-light);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.68rem; font-weight: 300; color: var(--text-light);
+  }
+
+  /* ── MOBILE ───────────────────────────────── */
+  .mob-btn {
+    display: none;
+    position: fixed; top: 0.8rem; left: 0.8rem; z-index: 300;
+    background: var(--sidebar-bg); border: 1px solid rgba(255,255,255,0.15);
+    color: #fff; width: 40px; height: 40px;
+    border-radius: 4px; font-size: 1rem; cursor: pointer;
+    align-items: center; justify-content: center;
+  }
+  @media (max-width: 768px) {
+    :root { --sidebar-w: 220px; }
+    #sidebar { transform: translateX(-100%); transition: transform 0.28s ease; }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    .mob-btn { display: flex; }
+    .page-content { padding: 1.4rem; padding-top: 3.5rem; }
+    .page-header { padding: 0.9rem 1.4rem; padding-left: 3.8rem; }
+    .profile-grid, .contact-grid, .top-grid { grid-template-columns: 1fr; }
+    .stat-row { grid-template-columns: repeat(3, 1fr); }
+    .pub-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .pub-item .pub-num { display: none; }
+    .main-footer { flex-direction: column; gap: 0.4rem; text-align: center; }
+  }
+
+  /* overlay when sidebar open on mobile */
+  .sidebar-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45); z-index: 150;
+  }
+  #sidebar.open ~ #main .sidebar-overlay { display: block; }
+
+  /* ── LANGUAGE SWITCHER ──────────────────── */
+  .lang-switcher {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.9rem 1.6rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .lang-btn {
+    flex: 1;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.72rem; font-weight: 400; letter-spacing: 0.08em;
+    padding: 0.35rem 0;
+    border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+  }
+  .lang-btn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+  .lang-btn.active {
+    background: var(--teal);
+    color: #fff;
+    border-color: var(--teal);
+  }
+</style>
+</head>
+<body>
+
+<button class="mob-btn" id="mobBtn" onclick="toggleSidebar()" aria-label="メニューを開く">☰</button>
+
+<!-- SIDEBAR -->
+<aside id="sidebar" role="navigation" aria-label="メインナビゲーション">
+  <div class="sidebar-top">
+    <div class="sidebar-name-en">Naoki Katayama</div>
+    <div class="sidebar-name-jp">片山 直樹</div>
+    <div class="sidebar-role" id="sidebarRole">農研機構<br>農業環境研究部門<br>主任研究員</div>
+    <div class="sidebar-divider"></div>
+  </div>
+
+  <div class="lang-switcher">
+    <button class="lang-btn active" id="btnJa" onclick="switchLang('ja')">日本語</button>
+    <button class="lang-btn" id="btnEn" onclick="switchLang('en')">English</button>
+  </div>
+
+  <nav class="sidebar-nav" id="navJa">
+    <div class="nav-group-label">Main</div>
+    <div class="nav-item active" data-page="top" onclick="navigate('top',this)" tabindex="0">
+      <span class="nav-icon">🏠</span>トップ
+    </div>
+    <div class="nav-item" data-page="profile" onclick="navigate('profile',this)" tabindex="0">
+      <span class="nav-icon">👤</span>プロフィール
+    </div>
+    <div class="nav-item" data-page="research" onclick="navigate('research',this)" tabindex="0">
+      <span class="nav-icon">🌾</span>研究内容
+    </div>
+    <div class="nav-item" data-page="publications" onclick="navigate('publications',this)" tabindex="0">
+      <span class="nav-icon">📄</span>論文
+    </div>
+    <div class="nav-group-label">Info</div>
+    <div class="nav-item" data-page="contact" onclick="navigate('contact',this)" tabindex="0">
+      <span class="nav-icon">✉️</span>連絡先
+    </div>
+  </nav>
+
+  <nav class="sidebar-nav" id="navEn" style="display:none;">
+    <div class="nav-group-label">Main</div>
+    <div class="nav-item" data-page="en-top" onclick="navigate('en-top',this)" tabindex="0">
+      <span class="nav-icon">🏠</span>Home
+    </div>
+    <div class="nav-item" data-page="en-profile" onclick="navigate('en-profile',this)" tabindex="0">
+      <span class="nav-icon">👤</span>Profile
+    </div>
+    <div class="nav-item" data-page="en-research" onclick="navigate('en-research',this)" tabindex="0">
+      <span class="nav-icon">🌾</span>Research
+    </div>
+    <div class="nav-item" data-page="en-publications" onclick="navigate('en-publications',this)" tabindex="0">
+      <span class="nav-icon">📄</span>Publications
+    </div>
+    <div class="nav-group-label">Info</div>
+    <div class="nav-item" data-page="en-contact" onclick="navigate('en-contact',this)" tabindex="0">
+      <span class="nav-icon">✉️</span>Contact
+    </div>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a class="sidebar-ext-link" href="https://researchmap.jp/sagi" target="_blank" rel="noopener">researchmap</a>
+    <a class="sidebar-ext-link" href="https://scholar.google.com/citations?user=7p14VQkAAAAJ&hl=ja" target="_blank" rel="noopener">Google Scholar</a>
+    <a class="sidebar-ext-link" href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201601005153372700" target="_blank" rel="noopener">J-GLOBAL</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+  <div class="page-header">
+    <span class="page-header-label" id="pageLabel">Home</span>
+    <span class="page-header-title" id="pageTitle">トップ</span>
+  </div>
+
+  <!-- ══ PAGE: TOP ══════════════════════════════ -->
+  <div class="page-content" id="page-top">
+    <div class="top-hero">
+      <div class="top-hero-name">片山 直樹</div>
+      <div class="top-hero-name-en">Naoki Katayama</div>
+      <div class="top-hero-divider"></div>
+      <div class="top-hero-affil">
+        <strong>国立研究開発法人 農業・食品産業技術総合研究機構</strong><br>
+        農業環境研究部門　主任研究員
+      </div>
+      <div class="top-hero-tags">
+        <span class="top-hero-tag">生物多様性保全</span>
+        <span class="top-hero-tag">環境保全型農業</span>
+        <span class="top-hero-tag">生態学</span>
+        <span class="top-hero-tag">鳥類</span>
+        <span class="top-hero-tag">水田生態系</span>
+        <span class="top-hero-tag">環境DNA</span>
+        <span class="top-hero-tag">メタ解析</span>
+        <span class="top-hero-tag">ネイチャーポジティブ</span>
+      </div>
+    </div>
+
+    <div class="top-grid">
+      <!-- NEWS -->
+      <div class="news-card">
+        <div class="news-card-header">
+          <div class="news-card-title">📢 お知らせ・近況</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">2025年11月</div>
+          <div class="news-text"><span class="news-tag tag-paper">論文</span>Environmental DNA誌に水田の生物多様性評価手法に関する論文が掲載されました。</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">2025年7月</div>
+          <div class="news-text"><span class="news-tag tag-report">解説</span>農研機構研究報告に農地の生物多様性と生態系サービスに関する報告を発表しました。</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">2025年5月</div>
+          <div class="news-text"><span class="news-tag tag-paper">論文</span>Scientific Reports誌に日本の繁殖鳥類40年間の変動に関する論文が掲載されました。</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">2025年9月〜</div>
+          <div class="news-text">メールアドレスが変更になりました：<strong>katayama.naoki724 [at] naro.go.jp</strong></div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">2023年8月</div>
+          <div class="news-text"><span class="news-tag tag-paper">論文</span>Conservation Biology誌に人口減少・気候温暖化と日本の鳥類個体群に関する論文が掲載されました。</div>
+        </div>
+        <div class="news-item">
+          <div class="news-date">2023年4月</div>
+          <div class="news-text"><span class="news-tag tag-paper">論文</span>Journal of Applied Ecology誌に環境保全型稲作の生物多様性への長期的効果の論文が掲載されました。</div>
+        </div>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="quick-links-card">
+        <div class="quick-links-title">🔗 外部リンク</div>
+        <a class="quick-link" href="https://researchmap.jp/sagi" target="_blank" rel="noopener">
+          <span>📋</span><span>researchmap</span><span class="quick-link-arrow">↗</span>
+        </a>
+        <a class="quick-link" href="https://scholar.google.com/citations?user=7p14VQkAAAAJ&hl=ja" target="_blank" rel="noopener">
+          <span>🎓</span><span>Google Scholar</span><span class="quick-link-arrow">↗</span>
+        </a>
+        <a class="quick-link" href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201601005153372700" target="_blank" rel="noopener">
+          <span>🔬</span><span>J-GLOBAL</span><span class="quick-link-arrow">↗</span>
+        </a>
+        <a class="quick-link" href="https://www.naro.go.jp/" target="_blank" rel="noopener">
+          <span>🌾</span><span>農研機構 (NARO)</span><span class="quick-link-arrow">↗</span>
+        </a>
+        <div style="margin-top:1.2rem; padding-top:1rem; border-top:1px solid var(--border-light);">
+          <div style="font-family:'Noto Sans JP',sans-serif;font-size:0.68rem;font-weight:300;color:var(--text-light);margin-bottom:0.5rem;">共同研究・お問い合わせ歓迎</div>
+          <div style="font-family:'Noto Sans JP',sans-serif;font-size:0.78rem;font-weight:300;color:var(--text-mid);">農地の鳥・環境保全型農業・空間解析・メタ解析などお気軽にご相談ください。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: PROFILE ══════════════════════════ -->
+  <div class="page-content" id="page-profile" style="display:none;">
+    <div class="profile-grid">
+      <div class="info-card">
+        <div class="info-card-label">現職</div>
+        <p>
+          国立研究開発法人<br>
+          農業・食品産業技術総合研究機構<br>
+          農業環境研究部門<br>
+          主任研究員
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-label">経歴</div>
+        <p>
+          2012年10月<br>農業環境技術研究所 生物多様性領域<br>任期付研究員<br><br>
+          2016年04月<br>農研機構 農業環境変動研究センター<br>研究員<br><br>
+          現在<br>主任研究員
+        </p>
+      </div>
+    </div>
+    <div class="info-card" style="margin-bottom:1.4rem;">
+      <div class="info-card-label">外部ID・リンク</div>
+      <p>
+        J-GLOBAL ID：201601005153372700 ／
+        <a href="https://researchmap.jp/sagi" target="_blank" rel="noopener">researchmap.jp/sagi</a> ／
+        <a href="https://scholar.google.com/citations?user=7p14VQkAAAAJ&hl=ja" target="_blank" rel="noopener">Google Scholar</a>
+      </p>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <div class="info-card-label" style="font-family:'Noto Sans JP',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:1rem;">競争的資金等の研究課題</div>
+      <div class="project-list">
+        <div class="project-card">
+          <div class="project-title">環境DNA解析に基づく包括的な水田の生物多様性・生態系サービス評価手法の確立 <span class="role-badge role-co">分担</span></div>
+          <div class="project-meta">
+            <span>日本学術振興会 科学研究費 基盤研究(B)</span>
+            <span>2021年4月 — 2025年3月</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">耕作放棄による農地景観の鳥類多様性崩壊の閾値を探る：農業と生物保全の共存に向けて <span class="role-badge role-co">分担</span></div>
+          <div class="project-meta">
+            <span>日本学術振興会 科学研究費 基盤研究(C)</span>
+            <span>2021年4月 — 2025年3月</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">鳥類群集の長期変化傾向：全国探鳥会記録と階層ベイズモデルによる推定 <span class="role-badge role-pi">代表</span></div>
+          <div class="project-meta">
+            <span>日本学術振興会 科学研究費 若手研究(B)</span>
+            <span>2017年4月 — 2023年3月</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">里山の猛禽を支える栽培体系とその地理的差異の解明：農業と生物多様性両立を目指して <span class="role-badge role-co">分担</span></div>
+          <div class="project-meta">
+            <span>日本学術振興会 科学研究費 基盤研究(C)</span>
+            <span>2018年4月 — 2022年3月</span>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-title">農業生産性と生物多様性のトレードオフ関係の解明 <span class="role-badge role-pi">代表</span></div>
+          <div class="project-meta">
+            <span>日本学術振興会 科学研究費 若手研究(B)</span>
+            <span>2013年4月 — 2018年3月</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: RESEARCH ════════════════════════ -->
+  <div class="page-content" id="page-research" style="display:none;">
+
+    <div class="info-card" style="margin-bottom:1.8rem; border-top-color: var(--teal);">
+      <div class="info-card-label">研究概要</div>
+      <p>農業活動の変化（集約化・環境保全型農業・耕作放棄等）が鳥類をはじめとする生物多様性に与える影響の解明に取り組んでいます。水田生態系を主なフィールドとし、生物多様性保全と農業生産の両立を目指した実証的な研究を進めています。近年は環境DNA解析などの最新技術も積極的に活用しています。</p>
+    </div>
+
+    <div class="info-card-label" style="font-family:'Noto Sans JP',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:1rem;">研究テーマ</div>
+    <div class="project-list" style="margin-bottom:2rem;">
+
+      <div class="project-card" style="border-left-color: var(--teal);">
+        <div class="project-title">環境保全型農業と生物多様性</div>
+        <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.82rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-top:0.6rem;">有機農業・冬期湛水・IPMなどの環境保全型稲作が、植物・クモ・鳥類など多様な生物に与える効果を、大規模フィールド調査とメタ解析で明らかにしています。保全効果は取り組みの面的な広がりや継続年数、周辺の半自然生息地によって変化することも示しています。また有機農業水田ではサギ類の採食効率も高まることがわかっています。</p>
+        <div style="margin-top:0.9rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <a href="https://doi.org/10.1111/1365-2664.14418" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2023 <em>J. Appl. Ecol.</em></a>
+          <a href="https://doi.org/10.1111/1365-2664.13446" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2019 <em>J. Appl. Ecol.</em></a>
+          <a href="https://doi.org/10.1016/j.agee.2017.07.006" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2017 <em>Agric. Ecosyst. Environ.</em></a>
+          <a href="https://doi.org/10.1007/s11284-016-1423-y" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2017 <em>Ecol. Res.</em></a>
+        </div>
+      </div>
+
+      <div class="project-card" style="border-left-color: var(--teal);">
+        <div class="project-title">耕作放棄・土地利用変化と鳥類群集</div>
+        <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.82rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-top:0.6rem;">農地の集約化と耕作放棄という二つの土地利用変化が、鳥類多様性に与える影響を検証しています。水田と放棄地が混在するモザイク景観では種多様性が維持されやすい一方、放棄率が高まると鳥類群集が草地性種へ置き換わることを明らかにしています。日本全国の水田メタ解析では、放棄による生物多様性への影響は分類群・土壌水分・周辺土地利用によって複雑に変化することも示しています。</p>
+        <div style="margin-top:0.9rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <a href="https://doi.org/10.1016/j.agee.2021.107555" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2021 <em>Agric. Ecosyst. Environ.</em></a>
+          <a href="https://doi.org/10.1016/j.agee.2017.03.007" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2017 <em>Agric. Ecosyst. Environ.</em></a>
+          <a href="https://doi.org/10.1111/cobi.13156" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Koshida &amp; Katayama 2018 <em>Conserv. Biol.</em></a>
+          <a href="https://doi.org/10.1016/j.agee.2020.106893" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2020 <em>Agric. Ecosyst. Environ.</em></a>
+        </div>
+      </div>
+
+      <div class="project-card" style="border-left-color: var(--teal);">
+        <div class="project-title">鳥類個体群の長期変動と環境要因</div>
+        <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.82rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-top:0.6rem;">全国探鳥会データと階層ベイズモデルを用いて日本の繁殖鳥類の長期変動を推定しています。人口減少に伴う二次遷移と気候温暖化が鳥類個体群の減少をもたらしていることを示し、積極的な植生管理や再野生化が回復に有効である可能性を指摘しています。また40年間のデータから、温暖な地域での危機的状況が示唆されています。</p>
+        <div style="margin-top:0.9rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <a href="https://doi.org/10.1111/cobi.14175" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2023 <em>Conserv. Biol.</em></a>
+          <a href="https://doi.org/10.1038/s41598-025-87244-z" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Yamaura et al. 2025 <em>Sci. Rep.</em></a>
+        </div>
+      </div>
+
+      <div class="project-card" style="border-left-color: var(--teal);">
+        <div class="project-title">環境DNA解析による水田生物多様性評価</div>
+        <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.82rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-top:0.6rem;">水サンプルの環境DNA解析で魚類・両生類・水生昆虫などを包括的に把握する評価手法の開発に取り組んでいます。適切なサンプリング数・時期・場所の組み合わせを最適化し、従来の目視調査に比べて効率的に水田の生物多様性を評価できることを示しています。</p>
+        <div style="margin-top:0.9rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <a href="https://doi.org/10.1002/edn3.70075" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Yamamoto, Katayama et al. 2025 <em>Environ. DNA</em></a>
+        </div>
+      </div>
+
+      <div class="project-card" style="border-left-color: var(--teal);">
+        <div class="project-title">メタ解析・系統的レビューと方法論</div>
+        <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.82rem;font-weight:300;color:var(--text-mid);line-height:1.9;margin-top:0.6rem;">農地生物多様性に関するメタ解析・系統的レビューも精力的に行っています。和文誌を含まないメタ解析ではエフェクトサイズにバイアスが生じうること、果樹園・ブドウ園景観における生物多様性と収量のトレードオフなど、方法論的にも重要な知見を提供しています。</p>
+        <div style="margin-top:0.9rem;display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <a href="https://doi.org/10.1002/ece3.6368" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Konno, Katayama et al. 2020 <em>Ecol. Evol.</em></a>
+          <a href="https://doi.org/10.1016/j.biocon.2018.10.036" target="_blank" rel="noopener" style="font-family:'Noto Sans JP',sans-serif;font-size:0.72rem;font-weight:300;color:var(--sky);text-decoration:none;background:#dbeeff;border:1px solid #b0d4f1;padding:0.18rem 0.65rem;border-radius:3px;transition:background 0.15s;" onmouseover="this.style.background='#b0d4f1'" onmouseout="this.style.background='#dbeeff'">Katayama et al. 2019 <em>Biol. Conserv.</em></a>
+        </div>
+      </div>
+
+    </div>
+
+    <p style="font-family:'Noto Sans JP',sans-serif;font-size:0.78rem;font-weight:300;color:var(--text-light);text-align:center;padding:1.2rem;border:1px dashed var(--border-light);border-radius:4px;">
+      📝 今後、個々の論文の内容紹介をこのページに追加していきます。
+    </p>
+  </div>
+
+
+  <div class="page-content" id="page-publications" style="display:none;">
+    <div class="stat-row">
+      <div class="stat-box">
+        <div class="stat-num">32</div>
+        <div class="stat-label">査読付き論文</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1,516</div>
+        <div class="stat-label">被引用数</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">2009</div>
+        <div class="stat-label">初出版</div>
+      </div>
+    </div>
+    <div class="pub-toolbar">
+      <div class="pub-count">査読付き論文 <strong id="visibleCount">32</strong> 件</div>
+      <div class="filter-btns">
+        <button class="filter-btn active" onclick="filterPubs('all',this)">すべて</button>
+        <button class="filter-btn" onclick="filterPubs('intl',this)">国際誌</button>
+        <button class="filter-btn" onclick="filterPubs('ja',this)">日本語誌</button>
+      </div>
+    </div>
+
+    <div id="pubContainer">
+
+      <!-- 2025 -->
+      <div class="pub-year-section" data-year="2025">
+        <div class="pub-year-label">2025 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">1</div>
+          <div>
+            <div class="pub-title">Optimal Environmental DNA Sampling Strategy for Comprehensively Assessing Biodiversity in Rice Paddy Fields</div>
+            <div class="pub-authors">Satoshi Yamamoto, <span class="me">Naoki Katayama</span>, Junsuke Yamasako, Kenji Ito, Satoru Okubo, Yuki G. Baba</div>
+            <div class="pub-journal">Environmental DNA, 7(6) <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1002/edn3.70075" target="_blank" rel="noopener">10.1002/edn3.70075</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">2</div>
+          <div>
+            <div class="pub-title">Range size and abundance dynamics of Japanese breeding birds over 40 years suggest a potential crisis in warm areas</div>
+            <div class="pub-authors">Yuichi Yamaura, Kazuhiro Kawamura, Motoshige Senzaki, Masayo Kitazawa, Isamu Nishiumi, <span class="me">Naoki Katayama</span>, Tatsuya Amano, Yasushi Ishigooka, Sho Sudo, Toshihiro Osawa, Mutsuyuki Ueta</div>
+            <div class="pub-journal">Scientific Reports, 15(1) <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1038/s41598-025-87244-z" target="_blank" rel="noopener">10.1038/s41598-025-87244-z</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="ja">
+          <div class="pub-num">3</div>
+          <div>
+            <div class="pub-title">農地の生物多様性と生態系サービスを保全するための管理手法</div>
+            <div class="pub-authors"><span class="me">片山直樹</span>, 馬場友希, 池田浩明</div>
+            <div class="pub-journal">農研機構研究報告, 20: 89 <span class="pub-badge badge-ja">日本語</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2024 -->
+      <div class="pub-year-section" data-year="2024">
+        <div class="pub-year-label">2024 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">4</div>
+          <div>
+            <div class="pub-title">Japanese consumer's visual marketing preferences and willingness to pay for rice produced by biodiversity-friendly farming</div>
+            <div class="pub-authors">Yoshinori Tokuoka, <span class="me">Naoki Katayama</span>, Satoru Okubo</div>
+            <div class="pub-journal">Conservation Science and Practice, 6(3): e13091 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1111/csp2.13091" target="_blank" rel="noopener">10.1111/csp2.13091</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2023 -->
+      <div class="pub-year-section" data-year="2023">
+        <div class="pub-year-label">2023 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">5</div>
+          <div>
+            <div class="pub-title">Effects of human depopulation and warming climate on bird populations in Japan</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Taku Fujita, Mutsuyuki Ueta, Federico Morelli, Tatsuya Amano</div>
+            <div class="pub-journal">Conservation Biology, e14175 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1111/cobi.14175" target="_blank" rel="noopener">10.1111/cobi.14175</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">6</div>
+          <div>
+            <div class="pub-title">Taxon-specific responses to landscape-scale and long-term implementation of environmentally friendly rice farming</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Yuki G. G. Baba, Satoru Okubo, Hitoshi Matsumoto</div>
+            <div class="pub-journal">Journal of Applied Ecology, 60: 1399–1408 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1111/1365-2664.14418" target="_blank" rel="noopener">10.1111/1365-2664.14418</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2022 -->
+      <div class="pub-year-section" data-year="2022">
+        <div class="pub-year-label">2022 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">7</div>
+          <div>
+            <div class="pub-title">Bird use of fruit orchards and vineyards in Japan: Mitigating a knowledge gap with a systematic review of published and grey literature</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Hiroshi Uchida, Yoshinobu Kusumoto, Tomohiko Iida</div>
+            <div class="pub-journal">Ornithological Science, 21(1): 93–114 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.2326/osj.21.93" target="_blank" rel="noopener">10.2326/osj.21.93</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="ja">
+          <div class="pub-num">8</div>
+          <div>
+            <div class="pub-title">エビデンスから考える有機農業と生物多様性の関係</div>
+            <div class="pub-authors"><span class="me">片山直樹</span></div>
+            <div class="pub-journal">有機農業研究 <span class="pub-badge badge-ja">日本語</span> <span class="pub-badge badge-inv">招待</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2021 -->
+      <div class="pub-year-section" data-year="2021">
+        <div class="pub-year-label">2021 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="ja">
+          <div class="pub-num">9</div>
+          <div>
+            <div class="pub-title">鳥類の生息地としての水田生態系とその保全</div>
+            <div class="pub-authors"><span class="me">片山直樹</span>, 熊田那央, 田和康太</div>
+            <div class="pub-journal">応用生態工学, 24(1): 127–138 <span class="pub-badge badge-ja">日本語</span></div>
+            <a class="pub-doi" href="https://doi.org/10.3825/ece.24.127" target="_blank" rel="noopener">10.3825/ece.24.127</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">10</div>
+          <div>
+            <div class="pub-title">Effects of rice-field abandonment rates on bird communities in mixed farmland–woodland landscapes in Japan</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Miyuki Mashiko, Chieko Koshida, Yuichi Yamaura</div>
+            <div class="pub-journal">Agriculture, Ecosystems and Environment, 319: 107555 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.agee.2021.107555" target="_blank" rel="noopener">10.1016/j.agee.2021.107555</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">11</div>
+          <div>
+            <div class="pub-title">Are agricultural support policies harmful to the environment? Evidence from Japanese farm-level policy simulation</div>
+            <div class="pub-authors">Hiroki Sasaki, <span class="me">Naoki Katayama</span>, Satoru Okubo</div>
+            <div class="pub-journal">Agricultural and Resource Economics Review, 50(3) <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1017/age.2021.14" target="_blank" rel="noopener">10.1017/age.2021.14</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2020 -->
+      <div class="pub-year-section" data-year="2020">
+        <div class="pub-year-label">2020 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">12</div>
+          <div>
+            <div class="pub-title">Spatial and temporal associations between fallow fields and Greater Painted Snipe density in Japanese rice paddy landscapes</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Yoshiya Odaya, Tatsuya Amano, Hoshiko Yoshida</div>
+            <div class="pub-journal">Agriculture Ecosystems &amp; Environment, 295: 106893 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.agee.2020.106893" target="_blank" rel="noopener">10.1016/j.agee.2020.106893</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">13</div>
+          <div>
+            <div class="pub-title">Ignoring non-English-language studies may bias ecological meta-analyses</div>
+            <div class="pub-authors">Ko Konno, Munemitsu Akasaka, Chieko Koshida, <span class="me">Naoki Katayama</span>, Noriyuki Osada, Rebecca Spake, Tatsuya Amano</div>
+            <div class="pub-journal">Ecology and Evolution, 10(13): 6373–6384 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1002/ece3.6368" target="_blank" rel="noopener">10.1002/ece3.6368</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="ja">
+          <div class="pub-num">14</div>
+          <div>
+            <div class="pub-title">水田の生物多様性に配慮した農法の保全効果：これまでの成果と将来の課題</div>
+            <div class="pub-authors"><span class="me">片山直樹</span>, 馬場友希, 大久保悟</div>
+            <div class="pub-journal">日本生態学会誌, 70(3): 201 <span class="pub-badge badge-ja">日本語</span> <span class="pub-badge badge-inv">招待</span></div>
+            <a class="pub-doi" href="https://doi.org/10.18960/seitai.70.3_201" target="_blank" rel="noopener">10.18960/seitai.70.3_201</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="ja">
+          <div class="pub-num">15</div>
+          <div>
+            <div class="pub-title">滋賀県および愛知県の環境保全型稲作の生物多様性保全効果</div>
+            <div class="pub-authors">夏原由博, 中西康介, 藤岡康弘, 山本充孝, 金尾滋史, 天野一葉, 李美花, <span class="me">片山直樹</span></div>
+            <div class="pub-journal">日本生態学会誌, 70: 231–242 <span class="pub-badge badge-ja">日本語</span></div>
+            <a class="pub-doi" href="https://doi.org/10.18960/seitai.70.3_231" target="_blank" rel="noopener">10.18960/seitai.70.3_231</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="ja">
+          <div class="pub-num">16</div>
+          <div>
+            <div class="pub-title">なぜ里山から生き物が減っているのか？〜里山荒廃の理由</div>
+            <div class="pub-authors"><span class="me">片山直樹</span></div>
+            <div class="pub-journal">自然保護, 574 <span class="pub-badge badge-ja">日本語</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2019 -->
+      <div class="pub-year-section" data-year="2019">
+        <div class="pub-year-label">2019 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">17</div>
+          <div>
+            <div class="pub-title">Organic farming and associated management practices benefit multiple wildlife taxa: A large-scale field study in rice paddy landscapes</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Yutaka Osada, Miyuki Mashiko, Yuki G. Baba, Koichi Tanaka, Yoshinobu Kusumoto, Satoru Okubo, Hiroaki Ikeda, Yosihiro Natuhara</div>
+            <div class="pub-journal">Journal of Applied Ecology, 56(8): 1970–1981 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1111/1365-2664.13446" target="_blank" rel="noopener">10.1111/1365-2664.13446</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">18</div>
+          <div>
+            <div class="pub-title">Biodiversity and yield under different land-use types in orchard/vineyard landscapes: A meta-analysis</div>
+            <div class="pub-authors"><span class="me">Katayama Naoki</span>, Bouam Idriss, Koshida Chieko, Baba Yuki G</div>
+            <div class="pub-journal">Biological Conservation, 229: 125–133 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.biocon.2018.10.036" target="_blank" rel="noopener">10.1016/j.biocon.2018.10.036</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2018 -->
+      <div class="pub-year-section" data-year="2018">
+        <div class="pub-year-label">2018 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">19</div>
+          <div>
+            <div class="pub-title">Meta-analysis of the effects of rice-field abandonment on biodiversity in Japan</div>
+            <div class="pub-authors">Koshida Chieko, <span class="me">Katayama Naoki</span></div>
+            <div class="pub-journal">Conservation Biology, 32(6): 1392–1402 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1111/cobi.13156" target="_blank" rel="noopener">10.1111/cobi.13156</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">20</div>
+          <div>
+            <div class="pub-title">Pesticide application and macroinvertebrate assemblages in lowland rice fields of Rio Grande do Sul, Brazil</div>
+            <div class="pub-authors">Cristina Stenert, Íris C.M.F. de Mello, Mateus M. Pires, Débora S. Knauth, <span class="me">Naoki Katayama</span>, Leonardo Maltchik</div>
+            <div class="pub-journal">Environmental Monitoring and Assessment <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1007/s10661-018-6556-y" target="_blank" rel="noopener">10.1007/s10661-018-6556-y</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">21</div>
+          <div>
+            <div class="pub-title">Measuring artistic inspiration drawn from ecosystems and biodiversity: A case study of old children's songs in Japan</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Tetsuro Hosaka, Masahiro Ichikawa, Ayumi Tsuda, Noboru Okuda</div>
+            <div class="pub-journal">Ecosystem Services, 29: 43–49 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.ecoser.2017.11.010" target="_blank" rel="noopener">10.1016/j.ecoser.2017.11.010</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2017 -->
+      <div class="pub-year-section" data-year="2017">
+        <div class="pub-year-label">2017 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">22</div>
+          <div>
+            <div class="pub-title">Variation in bird assemblages along an agricultural intensification gradient: a case study of olive orchards in north-eastern Algeria</div>
+            <div class="pub-authors">Idriss Bouam, Abdelkrim S.I. Bachir, <span class="me">Naoki Katayama</span></div>
+            <div class="pub-journal">Ornithological Science, 16(2): 147–157 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.2326/osj.16.147" target="_blank" rel="noopener">10.2326/osj.16.147</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">23</div>
+          <div>
+            <div class="pub-title">Are both agricultural intensification and farmland abandonment threats to biodiversity? A test with bird communities in paddy-dominated landscapes</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Shoji Naoe, Takayuki Amano, Yuichi Yamakita, Ikutaro Komatsu, Shinichi Takagawa, Nobuhiko Sato, Mutsuyuki Ueta, Tadashi Miyashita</div>
+            <div class="pub-journal">Agriculture, Ecosystems and Environment, 241: 145–151 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.agee.2017.03.007" target="_blank" rel="noopener">10.1016/j.agee.2017.03.007</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">24</div>
+          <div>
+            <div class="pub-title">Organic paddy field farming has taxon-specific effects on biodiversity and cannot substitute for natural habitats</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Yuki G. Baba, Naoki Kusumoto, Koichi Tanaka, Yoshinobu Kusumoto, Satoru Okubo, Hiroaki Ikeda, Yosihiro Natuhara</div>
+            <div class="pub-journal">Agriculture, Ecosystems and Environment, 247: 425–433 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.agee.2017.07.006" target="_blank" rel="noopener">10.1016/j.agee.2017.07.006</a>
+          </div>
+        </div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">25</div>
+          <div>
+            <div class="pub-title">Egret foraging rates in organic and conventional rice fields: Does organic farming benefit egrets?</div>
+            <div class="pub-authors"><span class="me">Naoki Katayama</span>, Yuki G. Baba, Naoki Kusumoto, Yoshinobu Kusumoto, Satoru Okubo, Hiroaki Ikeda, Yosihiro Natuhara</div>
+            <div class="pub-journal">Ecological Research, 32: 221–228 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1007/s11284-016-1423-y" target="_blank" rel="noopener">10.1007/s11284-016-1423-y</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2016 -->
+      <div class="pub-year-section" data-year="2016">
+        <div class="pub-year-label">2016 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">26</div>
+          <div>
+            <div class="pub-title">Protected areas and agrobiodiversity: assessing the adequacy of protected areas for safeguarding biodiversity in agricultural landscapes in Japan</div>
+            <div class="pub-authors">Shoji Naoe, <span class="me">Naoki Katayama</span>, Keita Fukasawa, Mutsuyuki Ueta, Tadashi Miyashita</div>
+            <div class="pub-journal">Ecological Indicators, 60: 737–743 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.ecolind.2015.08.020" target="_blank" rel="noopener">10.1016/j.ecolind.2015.08.020</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2015 -->
+      <div class="pub-year-section" data-year="2015">
+        <div class="pub-year-label">2015 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">27</div>
+          <div>
+            <div class="pub-title">Priority species for conservation adequately capture other biodiversity: A case study of Japanese birds using long-term monitoring data</div>
+            <div class="pub-authors">Shoji Naoe, <span class="me">Naoki Katayama</span>, Mutsuyuki Ueta, Tadashi Miyashita</div>
+            <div class="pub-journal">Biological Conservation, 192: 299–305 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1016/j.biocon.2015.10.004" target="_blank" rel="noopener">10.1016/j.biocon.2015.10.004</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2014 -->
+      <div class="pub-year-section" data-year="2014">
+        <div class="pub-year-label">2014 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">28</div>
+          <div>
+            <div class="pub-title">Landscape heterogeneity-biodiversity relationship: effect of range size</div>
+            <div class="pub-authors"><span class="me">Katayama N</span>, Amano T, Naoe S, Yamakita T, Komatsu I, Takagawa S, Sato N, Ueta M, Miyashita T</div>
+            <div class="pub-journal">PLoS ONE, 9(3): e93359 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1371/journal.pone.0093359" target="_blank" rel="noopener">10.1371/journal.pone.0093359</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2013 -->
+      <div class="pub-year-section" data-year="2013">
+        <div class="pub-year-label">2013 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">29</div>
+          <div>
+            <div class="pub-title">Indirect positive effects of agricultural modernization on the abundance of Japanese tree frog tadpoles in rice fields through the release from predators</div>
+            <div class="pub-authors"><span class="me">Katayama N</span>, Goto T, Narushima F, Amano T, Kobori H, Miyashita T</div>
+            <div class="pub-journal">Aquatic Ecology, 47: 225–234 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1007/s10452-013-9436-9" target="_blank" rel="noopener">10.1007/s10452-013-9436-9</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2012 -->
+      <div class="pub-year-section" data-year="2012">
+        <div class="pub-year-label">2012 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">30</div>
+          <div>
+            <div class="pub-title">Spatial overlap between the intermediate egret Egretta intermedia and aquatic prey at two spatiotemporal scales in a rice landscape</div>
+            <div class="pub-authors"><span class="me">Katayama N</span>, Amano T, Fujita G, Higuchi H</div>
+            <div class="pub-journal">Zoological Studies, 51(7): 1105–1112 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.6620/ZS.2012.51-7(03)" target="_blank" rel="noopener">10.6620/ZS.2012.51-7(03)</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2011 -->
+      <div class="pub-year-section" data-year="2011">
+        <div class="pub-year-label">2011 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">31</div>
+          <div>
+            <div class="pub-title">Effects of modern drainage systems on the spatial distribution of loach in rice ecosystems</div>
+            <div class="pub-authors"><span class="me">Katayama N</span>, Saitoh D, Amano T, Miyashita T</div>
+            <div class="pub-journal">Aquatic Conservation: Marine and Freshwater Ecosystems, 21: 146–154 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1002/aqc.1169" target="_blank" rel="noopener">10.1002/aqc.1169</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2009 -->
+      <div class="pub-year-section" data-year="2009">
+        <div class="pub-year-label">2009 <span class="pub-year-count"></span></div>
+        <div class="pub-item" data-type="intl">
+          <div class="pub-num">32</div>
+          <div>
+            <div class="pub-title">Hierarchical movement decisions in predators: the influence of foraging experience at more than one spatial and temporal scale</div>
+            <div class="pub-authors">Tatsuya Amano, <span class="me">Naoki Katayama</span>, Tadashi Miyashita</div>
+            <div class="pub-journal">Ecology, 90: 3536–3545 <span class="pub-badge badge-intl">国際誌</span></div>
+            <a class="pub-doi" href="https://doi.org/10.1890/08-1494.1" target="_blank" rel="noopener">10.1890/08-1494.1</a>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /pubContainer -->
+
+    <div class="pub-external-box">
+      <p>最新・完全版リストは外部サービスでご確認いただけます</p>
+      <div class="ext-link-btns">
+        <a class="ext-link-btn" href="https://researchmap.jp/sagi/published_papers" target="_blank" rel="noopener">researchmap ↗</a>
+        <a class="ext-link-btn" href="https://scholar.google.com/citations?user=7p14VQkAAAAJ&hl=ja" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: CONTACT ══════════════════════════ -->
+  <div class="page-content" id="page-contact" style="display:none;">
+    <div class="contact-grid">
+      <div>
+        <div class="contact-block">
+          <div class="contact-label">所属機関</div>
+          <div class="contact-value">国立研究開発法人<br>農業・食品産業技術総合研究機構<br>農業環境研究部門</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">役職</div>
+          <div class="contact-value">主任研究員</div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">メール</div>
+          <div class="contact-value">katayama.naoki724 [at] naro.go.jp<br><small style="color:var(--text-light);font-size:0.7rem;">※2025年9月より変更</small></div>
+        </div>
+        <div class="contact-block">
+          <div class="contact-label">お問い合わせについて</div>
+          <div class="contact-value">共同研究・学生さんの技術講習など、農地の鳥・環境保全型農業・空間解析・メタ解析に関することはいつでも歓迎です。</div>
+        </div>
+      </div>
+      <div>
+        <a class="contact-ext-link" href="https://researchmap.jp/sagi" target="_blank" rel="noopener">
+          <span>📋</span><span>researchmap プロフィール</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="contact-ext-link" href="https://scholar.google.com/citations?user=7p14VQkAAAAJ&hl=ja" target="_blank" rel="noopener">
+          <span>🎓</span><span>Google Scholar</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="contact-ext-link" href="https://jglobal.jst.go.jp/detail?JGLOBAL_ID=201601005153372700" target="_blank" rel="noopener">
+          <span>🔬</span><span>J-GLOBAL 研究者情報</span><span class="ext-arrow">↗</span>
+        </a>
+        <a class="contact-ext-link" href="https://www.naro.go.jp/" target="_blank" rel="noopener">
+          <span>🌾</span><span>農研機構（NARO）公式サイト</span><span class="ext-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <span>© 2025 片山直樹 / Naoki Katayama</span>
+    <span>国立研究開発法人 農業・食品産業技術総合研究機構</span>
+  </footer>
+</main>
+
+<script>
+const pages = {
+  top:          { label: 'Home',         title: 'トップ' },
+  profile:      { label: 'About',        title: 'プロフィール' },
+  research:     { label: 'Research',     title: '研究内容' },
+  publications: { label: 'Publications', title: '論文リスト' },
+  contact:      { label: 'Contact',      title: '連絡先' },
+};
+
+function navigate(id, el) {
+  Object.keys(pages).forEach(k => {
+    const pg = document.getElementById('page-' + k);
+    if (pg) pg.style.display = 'none';
+  });
+  const target = document.getElementById('page-' + id);
+  if (target) {
+    target.style.display = 'block';
+    target.style.animation = 'none';
+    void target.offsetWidth;
+    target.style.animation = 'pageFade 0.28s ease';
+  }
+  document.getElementById('pageLabel').textContent = pages[id].label;
+  document.getElementById('pageTitle').textContent = pages[id].title;
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0, 0);
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Keyboard nav support
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      item.click();
+    }
+  });
+});
+
+// Publication filter
+function filterPubs(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  let count = 0;
+  document.querySelectorAll('.pub-item').forEach(item => {
+    const show = type === 'all' || item.dataset.type === type;
+    item.style.display = show ? 'grid' : 'none';
+    if (show) count++;
+  });
+  document.getElementById('visibleCount').textContent = count;
+
+  // hide empty year sections
+  document.querySelectorAll('.pub-year-section').forEach(sec => {
+    const visible = [...sec.querySelectorAll('.pub-item')]
+      .some(i => i.style.display !== 'none');
+    sec.style.display = visible ? 'block' : 'none';
+  });
+}
+</script>
+</body>
+</html>
